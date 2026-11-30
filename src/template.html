@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S.A.R.A. · Autoliberación y Manifestación Consciente</title>
+<meta name="description" content="Sistema de Autoliberación y Reorientación de la Atención, creado por Ana Rebeca Cáceres. Productos digitales, servicios online y sesiones presenciales en Managua.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0C1E40;--navy2:#081430;--navy3:#12294F;--black:#0A0A0A;--ivory:#F6F1E4;--ivory2:#EDE5D0;--gold:#C9A537;--gold2:#E6CB7A;--ink:#7D6420;--text:#1B2236;--muted:#4D5568;--line:#D8CCA6;
+--gg:linear-gradient(135deg,#F1DDA0 0%,#CDA53C 55%,#B58A2A 100%);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--navy2);color:var(--text);font-family:Montserrat,Helvetica,Arial,sans-serif;line-height:1.7;font-size:16px}
+h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0 0 .45em}
+img{max-width:100%}
+section{padding:80px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+.ivory{background:var(--ivory)}.ivory2{background:var(--ivory2)}.navy{background:var(--navy);color:#F3EEE2}.black{background:var(--black);color:#F3EEE2}
+h2{font-size:clamp(2rem,4.2vw,2.9rem);color:var(--navy)}
+.navy h2,.black h2{color:var(--gold2)}
+.kicker{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin-bottom:10px;font-weight:600}
+.navy .kicker,.black .kicker{color:var(--gold)}
+.lead{max-width:720px;color:var(--muted)}
+.navy .lead,.black .lead{color:#C9CFDC}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.rule{display:flex;align-items:center;gap:12px;color:var(--gold);margin:6px auto 22px;max-width:320px}
+.rule:before,.rule:after{content:"";flex:1;height:1px;background:var(--gold);opacity:.65}
+.rule i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gg);color:#10213f;text-decoration:none;padding:15px 32px;border-radius:40px;font-weight:600;letter-spacing:.03em;font-size:.95rem;border:1px solid #E6CB7A;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn svg,.pill svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);color:#F3EEE2;text-decoration:none;padding:9px 20px;border-radius:30px;font-size:.82rem;font-weight:500;border:1px solid var(--navy)}
+.pill:hover{background:var(--navy3);border-color:var(--gold)}
+.btn:focus-visible,.pill:focus-visible,nav a:focus-visible,.pickbtn:focus-visible,.cn:focus-visible,.dots button:focus-visible,.burger:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(8,20,48,.96);backdrop-filter:blur(6px);border-bottom:1px solid rgba(201,165,55,.35)}
+.nav-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#F3EEE2;flex:none}
+.brand img{height:42px;width:auto;display:block}
+.brand b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.65rem;letter-spacing:.12em;font-weight:600;line-height:1;color:#F6EBC7}
+.brand small{display:block;font-size:.52rem;letter-spacing:.3em;color:#D9C98F;margin-top:3px}
+.links{display:flex;gap:4px 24px;margin-left:auto;align-items:center}
+.links a{color:#F3EEE2;text-decoration:none;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.18rem;padding:6px 0;border-bottom:2px solid transparent;font-weight:500}
+.links a:hover,.links a.on{color:var(--gold2);border-bottom-color:var(--gold)}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--gold);border-radius:6px;width:44px;height:44px;cursor:pointer;padding:0;color:var(--gold)}
+.burger svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+@media(max-width:980px){.burger{display:block}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy2);flex-direction:column;align-items:stretch;padding:8px 20px 18px;border-bottom:1px solid rgba(201,165,55,.4);margin:0;gap:0}.links.open{display:flex}.links a{padding:13px 0;border-bottom:1px solid rgba(201,165,55,.18);font-size:1.3rem}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 70% 0%,#17315F 0%,#0C1E40 45%,#081430 100%);color:#F6F1E4;padding:0}
+.hero-boat{position:absolute;left:0;top:0;height:380px;width:46%;background:url(__HEROBOAT__) left center/auto 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%),linear-gradient(180deg,#000 62%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 55%,transparent 100%),linear-gradient(180deg,#000 62%,transparent 100%);mask-composite:intersect}
+.hero-boat:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,30,64,.30) 0%,rgba(12,30,64,.22) 100%)}
+.hero-flower{position:absolute;right:-70px;top:-30px;width:520px;max-width:60%;opacity:.55;pointer-events:none}
+.hero-in{position:relative;max-width:1180px;margin:0 auto;padding:64px 20px 150px;text-align:center}
+.hero-copy{margin-left:auto;margin-right:auto;max-width:700px}
+.hero h1{font-style:italic;font-weight:500;font-size:clamp(2.3rem,5vw,3.5rem);margin:0 0 .2em;color:#FBF6E6;text-wrap:balance}
+.hero .uline{width:min(380px,70%);height:2px;margin:0 auto 22px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero p{font-size:clamp(1.05rem,2vw,1.28rem);margin:0 auto 32px;color:#E7E2D3;max-width:540px}
+@media(min-width:900px){.hero-copy{margin-left:calc(40% - 30px);margin-right:0;max-width:700px}}
+@media(max-width:899px){.hero-boat{position:relative;width:100%;height:230px;background-position:center;background-size:cover;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%);display:block}.hero-in{padding:26px 20px 130px}.hero-flower{width:340px;top:150px;right:-120px;opacity:.35}}
+/* panels */
+.panels{position:relative;margin-top:-110px;padding:0 20px 20px;z-index:2}
+.panels .grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:1000px){.panels .grid{grid-template-columns:1.22fr 1.05fr .9fr}}
+.panel{background:linear-gradient(180deg,#FBF8EE,#F3ECDA);border-radius:22px;padding:22px 20px;box-shadow:0 18px 44px rgba(0,0,0,.35);color:var(--text)}
+.panel.dark{background:var(--navy);border:1px solid var(--gold);color:#F3EEE2}
+.ph{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.ph svg{width:44px;height:44px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ph h3{font-size:1.55rem;color:var(--navy);margin:0 0 2px}
+.ph p{margin:0;font-size:.88rem;color:var(--muted);line-height:1.45}
+.panel.dark .ph h3{color:var(--gold2)}
+.prow{display:grid;grid-template-columns:76px 1fr;gap:6px 14px;padding:14px 4px;border-top:1px solid var(--line);align-items:center}
+.prow .pic{grid-row:1/3;display:flex;align-items:center;justify-content:center}
+.prow h4{font-size:1.22rem;color:var(--navy);margin:0 0 2px}
+.prow p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.4}
+.prow .act{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.price{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:1.28rem;color:#4b3a0c;background:var(--gg);padding:2px 16px;border-radius:14px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.pic img{width:68px;height:auto;display:block;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.tile{width:62px;height:76px;border-radius:9px;background:linear-gradient(160deg,#F1B97A,#0C1E40 70%);border:2px solid #1d1d1d;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;line-height:1}
+.tile b{font-size:1.7rem}.tile span{font-size:.5rem;letter-spacing:.04em;font-family:Montserrat,sans-serif;font-weight:600;margin-top:2px}
+.pic svg{width:62px;height:62px;stroke:var(--navy);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pic .circ{width:52px;height:52px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.pic .circ svg{width:30px;height:30px;stroke:var(--gold2)}
+.srow{display:flex;align-items:center;gap:14px;padding:12px 2px;border-top:1px solid rgba(201,165,55,.45)}
+.srow svg{width:34px;height:34px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.srow span{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;line-height:1.2}
+.srow small{display:block;font-family:Montserrat,sans-serif;font-size:.74rem;color:#C9CFDC}
+.panel .btn{width:100%;justify-content:center;margin-top:12px;padding:13px 18px;font-size:.95rem;text-align:left}
+@media(max-width:480px){.prow{grid-template-columns:60px 1fr}.pic img{width:56px}.tile{width:52px;height:64px}}
+.band{background:var(--navy2);text-align:center;padding:34px 20px 40px;position:relative}
+.band p{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.6rem,3.4vw,2.3rem);color:#F6EBC7;display:flex;align-items:center;justify-content:center;gap:22px}
+.band p:before,.band p:after{content:"";height:1px;width:min(18vw,200px);background:linear-gradient(90deg,transparent,var(--gold))}
+.band p:after{transform:scaleX(-1)}
+@media(max-width:560px){.band p:before,.band p:after{display:none}}
+.panels-wrap{background:linear-gradient(180deg,transparent 0,transparent 110px,var(--ivory) 110px,var(--ivory) 100%)}
+/* cards */
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:30px}
+@media(min-width:1000px){.grid5{grid-template-columns:repeat(5,1fr)}}
+.card{background:#FBF8EE;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:22px 18px;color:var(--text)}
+.card h3{font-size:1.45rem;color:var(--navy);margin-bottom:6px}
+.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
+.num{font-family:"Cormorant Garamond",Georgia,serif;color:var(--ink);font-size:1.15rem;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:40px;align-items:start}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:30px}
+.quote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--gold2);text-align:center;max-width:760px;margin:30px auto 0}
+.pillars{font-size:.86rem;letter-spacing:.28em;text-align:center;color:var(--gold);margin-top:26px}
+@media(max-width:600px){.pillars{letter-spacing:.12em;line-height:2}}
+.note{font-size:.8rem;color:var(--muted);margin-top:26px;max-width:760px}
+.navy .note,.black .note{color:#A9B0C0}
+.center .note{margin-left:auto;margin-right:auto}
+/* tienda */
+.shop{display:grid;grid-template-columns:1fr;gap:44px;align-items:center}
+@media(min-width:900px){.shop{grid-template-columns:1.05fr .95fr}}
+.shop-copy{text-align:center}
+.shop-copy h2{font-style:italic;font-size:clamp(2.1rem,4.6vw,3.1rem);margin-bottom:.15em}
+.shop-copy .sub{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.45rem;color:#F3EEE2;margin:0 0 14px}
+.shop-copy p.t{max-width:440px;margin:0 auto 12px;color:#D4D9E4}
+.shop-copy p.incl{font-size:.88rem;color:#A9B0C0;margin-bottom:22px}
+.pricebox{display:inline-block;border:1px solid var(--gold);border-radius:14px;padding:2px 36px;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.5rem;font-weight:700;color:var(--gold2);background:#0E1A33;margin-bottom:6px}
+.pricenote{font-size:.78rem;color:#A9B0C0;margin:0 0 20px}
+.deck{display:flex;flex-direction:column;align-items:center;gap:22px}
+.pcard{width:min(300px,78vw);aspect-ratio:7/12;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 26px;position:relative;transition:opacity .22s ease,transform .22s ease;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.pcard:before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,165,55,.75);border-radius:10px;pointer-events:none}
+.pcard.entry{background:#070d19;color:#F3EEE2}
+.pcard.front{background:#F3EEE2;color:#0B1426}
+.pcard.swap{opacity:0;transform:scale(.97)}
+.pcard .logo{width:150px;height:auto;margin-bottom:12px}
+.pcard h3{font-size:1.2rem;letter-spacing:.14em;color:var(--gold);margin:0 0 14px;text-transform:uppercase;text-wrap:balance}
+.pcard p{margin:0 0 12px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.1rem;line-height:1.4}
+.pcard .tag{font-family:Montserrat,Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.18em;font-weight:600;color:var(--ink);text-transform:uppercase}
+.pcard .rule2{display:flex;align-items:center;gap:8px;width:70%;margin:14px 0 4px}
+.pcard .rule2:before,.pcard .rule2:after{content:"";flex:1;height:1px;background:var(--gold)}
+.pcard .rule2 i{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.pcard p.ctext{font-style:normal;font-size:1.5rem;line-height:1.32;color:#0B1426;margin:14px 0 20px}
+.pcard .seal{width:44px;height:auto}
+.pickbox{background:#F3EEE2;color:#0B1426;border-radius:14px;padding:18px 18px 20px;width:min(300px,78vw);text-align:center}
+.pickbox h4{margin:0 0 4px;font:600 .8rem/1.3 Montserrat,Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.pickbox p{margin:0 0 14px;font-size:.86rem;line-height:1.5;color:#3b3a33}
+.pickbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#0B1426;color:var(--gold);border:1px solid var(--gold);padding:13px 16px;border-radius:30px;font:600 .78rem/1.2 Montserrat,Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.pickbtn:hover{background:var(--gold);color:#0B1426}
+.pickbtn img{width:24px;height:auto}
+.deck .sample{font-size:.78rem;color:#A9B0C0;text-align:center;max-width:300px;margin:0}
+/* manual */
+.mgrid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+@media(min-width:860px){.mgrid{grid-template-columns:.8fr 1.2fr}}
+.mcover img{width:min(300px,70vw);height:auto;display:block;margin:0 auto;border:1px solid var(--gold);box-shadow:12px 12px 0 rgba(201,165,55,.25)}
+.mcopy .lede{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.45rem;color:var(--ink);margin:0 0 14px}
+.mcopy ul{padding:0;list-style:none;margin:10px 0 24px}
+.mcopy li{padding:8px 0 8px 22px;position:relative;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.5}
+.mcopy li:before{content:"";position:absolute;left:2px;top:17px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.mprice{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.peek{margin-top:56px;text-align:center}
+.peek-row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.peek-row img{width:min(300px,86vw);height:auto;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+/* audio band */
+.audio{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:56px;padding:26px 28px;border:1px solid var(--gold);border-radius:18px;background:#0E1A33}
+.audio>svg{width:72px;height:72px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.audio h3{font-size:1.6rem;color:var(--gold2);margin:0 0 4px}.audio p{margin:0;color:#C9CFDC;font-size:.92rem}
+.audio{align-items:start}.alist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;color:#E6E2D4;font-size:.92rem}.alist li{padding-left:20px;position:relative}.alist li:before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}.abuy{display:flex;flex-direction:column;align-items:center;gap:14px}
+@media(max-width:860px){.audio{grid-template-columns:1fr;justify-items:center}.audio h3{text-align:center}.audio .kicker{text-align:center}}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:34px}
+.svc .card{padding:28px 24px;border-top-width:3px}
+.svc .ico{width:56px;height:56px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.svc .ico svg{width:30px;height:30px;stroke:var(--gold2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.svc .bigprice{display:inline-block;margin:16px 0 14px;font-size:1.9rem;padding:2px 22px}
+.svc .card p{margin-bottom:0}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:34px}
+.pitem{border:1px solid rgba(201,165,55,.55);border-radius:14px;padding:22px 20px;display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.03)}
+.pitem svg{width:40px;height:40px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pitem span{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;line-height:1.2;color:#F6EBC7}
+.pitem small{display:block;font-family:Montserrat,sans-serif;font-size:.76rem;color:#A9B0C0;margin-top:2px}
+/* ana */
+.ana-grid{display:grid;grid-template-columns:1fr;gap:44px;align-items:center}
+@media(min-width:900px){.ana-grid{grid-template-columns:.85fr 1.15fr}}
+.car{position:relative;width:100%;max-width:440px;aspect-ratio:4/5;margin:0 auto;overflow:hidden;border:1px solid var(--gold);border-radius:6px;box-shadow:12px 12px 0 rgba(201,165,55,.22);background:#000;touch-action:pan-y}
+.track{display:flex;height:100%;transition:transform .55s ease}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block}
+.cn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:rgba(10,10,10,.6);color:var(--gold);font-size:1.6rem;line-height:1;cursor:pointer}
+.cn:hover{background:var(--gold);color:#0A0A0A}.prev{left:10px}.next{right:10px}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);background:transparent;padding:0;cursor:pointer}.dots button.on{background:var(--gold)}
+@media(prefers-reduced-motion:reduce){.track{transition:none}html{scroll-behavior:auto}}
+.ana-copy h2 span{color:var(--ink)}
+.ana-copy .sub{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.6rem;color:var(--navy);margin:0 0 14px}
+.ana-copy p{color:var(--muted)}
+.sarabox{margin-top:26px;display:flex;gap:22px;align-items:center;border-top:1px solid var(--line);padding-top:22px}
+.sarabox img{width:130px;height:auto;flex:none;background:var(--navy);padding:10px;border-radius:12px}
+.sarabox p{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.3rem;line-height:1.35;color:var(--navy);margin:0}
+@media(max-width:560px){.sarabox{flex-direction:column;text-align:center}}
+.pillar4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px;margin-top:30px;text-align:center}
+.pillar4 div{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;line-height:1.2;color:var(--navy)}
+.pillar4 svg{width:54px;height:54px;display:block;margin:0 auto 10px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.purpose{background:var(--navy);border-radius:20px;padding:30px 28px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-top:50px;border:1px solid rgba(201,165,55,.5)}
+.purpose h3{font-style:italic;font-size:2.2rem;color:var(--gold2);margin:0;padding-right:26px;border-right:1px solid var(--gold)}
+.purpose p{margin:0;color:#F3EEE2;font-size:1.05rem}
+@media(max-width:700px){.purpose{grid-template-columns:1fr;text-align:center}.purpose h3{border:0;padding:0}}
+/* contacto */
+.soc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.soc a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;border-radius:30px}
+.soc a:hover{background:var(--gold);color:#0A0A0A}
+.soc svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+footer{background:var(--black);color:#A9A28A;text-align:center;padding:40px 20px;font-size:.8rem}
+footer img{height:64px;width:auto;margin-bottom:12px}
+@media(max-width:600px){section{padding:58px 18px}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal">
+<div class="nav-in">
+<a class="brand" href="#inicio" aria-label="S.A.R.A. Autoliberación, inicio"><img src="__EMBLEM__" alt=""><span><b>S.A.R.A.<sup style="font-size:.4em;vertical-align:.9em">®</sup></b><small>AUTOLIBERACIÓN</small></span></a>
+<button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<div class="links" id="links">
+<a href="#inicio" class="on">Inicio</a><a href="#sara">S.A.R.A.®</a><a href="#productos">Productos</a><a href="#online">Servicios Online</a><a href="#presencial">Sesiones Presenciales</a><a href="#ana">Sobre Ana</a><a href="#contacto">Contacto</a>
+</div>
+</div>
+</nav>
+
+<header class="hero" id="inicio">
+<div class="hero-boat" role="img" aria-label="Velero navegando al atardecer"></div>
+<svg class="hero-flower" viewBox="-150 -150 300 300" aria-hidden="true" fill="none" stroke="#C9A537" stroke-width=".7">__FLOWER__</svg>
+<div class="hero-in"><div class="hero-copy">
+<h1>Autoliberación y Manifestación Consciente</h1>
+<div class="uline"></div>
+<p>Un sistema práctico para soltar lo que ya no sos, reorientar tu atención y elegir la vida que querés crear.</p>
+<a class="btn" href="#sara">Conocé el Sistema S.A.R.A.® <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+</div></div>
+</header>
+
+<div class="panels-wrap"><div class="panels"><div class="grid">
+
+<article class="panel" id="p-prod">
+<div class="ph"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><div><h3>Productos Digitales S.A.R.A.®</h3><p>Recursos prácticos para tu autoliberación y práctica diaria.</p></div></div>
+<div class="prow"><div class="pic"><img src="__COVER__" alt="Manual de Bolsillo S.A.R.A."></div><div><h4>Manual de Bolsillo S.A.R.A.®</h4><p>Guía práctica del sistema, con sus herramientas, incluida NORMALIZAR.</p></div><div class="act"><span class="price">US$16.16</span><a class="pill" href="__WA_MANUAL__" target="_blank" rel="noopener">Comprar ahora <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="prow"><div class="pic"><div class="tile"><b>31</b><span>PÍLDORAS</span></div></div><div><h4>31 Píldoras de Autoliberación Consciente</h4><p>31 mensajes y ejercicios breves para observar, autoliberar y reorientar tu atención.</p></div><div class="act"><span class="price">US$33</span><a class="pill" href="__WA_PILD__" target="_blank" rel="noopener">Comprar ahora <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="prow"><div class="pic"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div><div><h4>Audios: 7 Días de Afirmaciones S.A.R.A.®</h4><p>7 audios guiados con afirmaciones, visualización y un ejercicio práctico.</p></div><div class="act"><span class="price">US$11.11</span><a class="pill" href="__WA_AUDIO__" target="_blank" rel="noopener">Comprar ahora <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
+</article>
+
+<article class="panel" id="p-online">
+<div class="ph"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg><div><h3>Servicios Online S.A.R.A.®</h3><p>Acompañamiento y entrenamiento personalizado, desde donde estés.</p></div></div>
+<div class="prow" style="grid-template-columns:62px 1fr"><div class="pic"><div class="circ"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-4 3.8-6 7.5-6s6.9 2 7.5 6"/></svg></div></div><div><h4>Sesión S.A.R.A.® 1:1</h4><p>Entrenamiento individual online para aplicar el sistema a tu realidad actual, con enfoque práctico y personalizado.</p></div><div class="act" style="grid-column:1/-1;justify-content:space-between"><span class="price">US$160</span><a class="pill" href="__WA_SESION__" target="_blank" rel="noopener">Reservá tu sesión <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="prow" style="grid-template-columns:62px 1fr"><div class="pic"><div class="circ"><svg viewBox="0 0 24 24"><path d="M6 4h12l4 6-10 11L2 10l4-6z"/><path d="M2 10h20M9 4l3 6 3-6M12 21l-3-11M12 21l3-11"/></svg></div></div><div><h4>Acompañamiento Premium S.A.R.A.®</h4><p>Proceso 1:1, personalizado de 5 semanas, con evaluación individual y selección de herramientas S.A.R.A.® según tus objetivos.</p></div><div class="act" style="grid-column:1/-1;justify-content:space-between"><span class="price">US$1,222</span><a class="pill" href="__WA_PREMIUM__" target="_blank" rel="noopener">Quiero mi acompañamiento <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
+</article>
+
+<article class="panel dark" id="p-pres">
+<div class="ph"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg><div><h3>Sesiones Presenciales en Managua</h3></div></div>
+<div class="srow"><svg viewBox="0 0 24 24"><path d="M12 20c-4 0-7-2-8-6 3 0 5 1 8 4 3-3 5-4 8-4-1 4-4 6-8 6z"/><path d="M12 18c-2.5-2-3-5-1-9 1-1.800 1-3 1-4 0 1 0 2.200 1 4 2 4 1.500 7-1 9z"/></svg><span>S.A.R.A.® 1:1<small>(Sesión presencial)</small></span></div>
+<div class="srow"><svg viewBox="0 0 24 24"><path d="M12 12c-2-3-3.500-4.500-6-4.500a4.500 4.500 0 0 0 0 9c2.500 0 4-1.500 6-4.500zm0 0c2 3 3.500 4.500 6 4.500a4.500 4.500 0 0 0 0-9c-2.500 0-4 1.500-6 4.500z"/></svg><span>Barras de Access®</span></div>
+<div class="srow"><svg viewBox="0 0 24 24"><path d="M8 20v-3c-2-1-3-3-3-6a7 7 0 0 1 14 0c0 1.500-.5 2.500-1.500 3.500L16 14v3a3 3 0 0 1-3 3H8z"/></svg><span>Facelift de Access®</span></div>
+<div class="srow" style="border-bottom:1px solid rgba(201,165,55,.45)"><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.500 2 6 6 6.500-4 .5-5.400 2-6 6.500-.6-4.500-2-6-6-6.500 4-.5 5.400-2 6-6.500z"/><path d="M19 15c.3 2 1 2.700 3 3-2 .3-2.700 1-3 3-.3-2-1-2.700-3-3 2-.3 2.700-1 3-3z"/></svg><span>Limpieza Energética de Entidades</span></div>
+<a class="btn" href="__WA_PRES__" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.300l-4.500 1.200z"/><path d="M9 8.500c.3 2.500 2.500 5.200 6 6.500l1.400-1.400-2-1-1 .8c-.8-.4-1.700-1.300-2.100-2.100l.8-1-1-2L9 8.500z"/></svg><span>Consultá disponibilidad y precios por WhatsApp</span></a>
+</article>
+
+</div></div>
+<div class="band"><p>Transformá tu vida desde tu atención</p></div></div>
+
+<section id="sara" class="ivory">
+<div class="wrap">
+<div class="kicker">El método</div>
+<h2>Las cinco fases de S.A.R.A.®</h2>
+<p class="lead">Sistema de Autoliberación y Reorientación de la Atención. Es una estructura de exploración interior, autoliberación, elección consciente y acción. Te acompaña a reconocer dónde estás, soltar aquello que ya no te funciona, volver a tu centro y elegir cómo querés vivir.</p>
+<p class="lead">Cuatro fases forman la secuencia de elección y acción. NORMALIZAR es la continuidad que ayuda a sostener la elección.</p>
+<div class="grid5">
+<div class="card"><span class="num">01</span><h3>Observar</h3><p>Reconocer dónde estoy física, mental, emocional y espiritualmente.</p></div>
+<div class="card"><span class="num">02</span><h3>Autoliberar</h3><p>Asimilar, respirar, utilizar herramientas y soltar lo que ya no me funciona.</p></div>
+<div class="card"><span class="num">03</span><h3>Reorientar la atención</h3><p>Volver al centro y reconocer mi ser, integrando mi divinidad con mi humanidad.</p></div>
+<div class="card"><span class="num">04</span><h3>Accionar</h3><p>Elegir desde mi nueva conciencia y actuar en coherencia con la identidad que asumo.</p></div>
+<div class="card"><span class="num">05</span><h3>Normalizar</h3><p>Sostener mi elección cuando aparecen invitaciones o experiencias nuevas.</p></div>
+</div>
+</div>
+</section>
+
+<section id="mision" class="ivory2">
+<div class="wrap two">
+<div>
+<div class="kicker">Misión</div>
+<h2>Recuperar tu capacidad de elegir</h2>
+<p>Facilitar experiencias de autoliberación y conciencia aplicada que ayuden a las personas a reconocer sus patrones, soltar creencias limitantes, reorientar su atención y elegir conscientemente una nueva identidad.</p>
+<p>A través del sistema S.A.R.A., compartimos herramientas prácticas para que cada persona recupere su capacidad de elección, cultive su paz interior y construya una vida más coherente con quien elige ser.</p>
+</div>
+<div>
+<div class="kicker">Visión</div>
+<h2>Una comunidad que elige con conciencia</h2>
+<p>Convertir a S.A.R.A. en un sistema de referencia en autoliberación y manifestación consciente desde el Ser, compartido a través de experiencias, programas y herramientas que inspiren a las personas a vivir con mayor conciencia, libertad interior y responsabilidad sobre sus elecciones.</p>
+<p>Aspiramos a expandir una comunidad de personas que se reconozcan como protagonistas de su experiencia, se permitan explorar nuevas posibilidades y disfruten conscientemente el juego de la vida.</p>
+</div>
+</div>
+</section>
+
+<section id="valores" class="ivory">
+<div class="wrap">
+<div class="kicker">Nuestros valores</div>
+<h2>Lo que sostiene a S.A.R.A.®</h2>
+<div class="vgrid">
+<div class="card"><h3>Autoconocimiento</h3><p>Mirar hacia adentro con honestidad para reconocer lo que sentimos, creemos, repetimos y elegimos.</p></div>
+<div class="card"><h3>Autoliberación</h3><p>Cuestionar patrones y creencias que ya no representan quiénes queremos ser, sin quedarnos atrapados en la historia pasada.</p></div>
+<div class="card"><h3>Soberanía personal</h3><p>Reconocer nuestro valor y recuperar la capacidad de elegir cómo responder ante las circunstancias, sin entregar nuestra identidad al juicio o la aprobación externa.</p></div>
+<div class="card"><h3>Conciencia y responsabilidad</h3><p>Observar nuestras decisiones y asumir un papel activo en la construcción de nuestra experiencia, sin confundir responsabilidad con culpa.</p></div>
+<div class="card"><h3>Fe y confianza</h3><p>Honrar la conexión espiritual, confiar en la vida y mantener apertura ante posibilidades que no siempre podemos anticipar.</p></div>
+<div class="card"><h3>Coherencia</h3><p>Alinear nuestra identidad con nuestros hábitos, decisiones, relaciones y acciones cotidianas.</p></div>
+<div class="card"><h3>Libertad y disfrute</h3><p>Transformarnos no tiene que significar vivir en lucha. También podemos elegir la alegría, el gozo, la creatividad y el disfrute del camino.</p></div>
+</div>
+</div>
+</section>
+
+<section id="filosofia" class="navy">
+<div class="wrap center" style="max-width:780px">
+<div class="kicker">Nuestra filosofía</div>
+<h2>Dejar de vivir en piloto automático</h2>
+<p class="lead">Creemos que transformar nuestra experiencia comienza por observarnos, comprender lo que estamos sosteniendo y reorientar nuestra atención hacia la identidad que elegimos habitar.</p>
+<p class="lead">No se trata de controlar cada circunstancia ni de convertirnos en personas perfectas. Se trata de recuperar nuestra soberanía interior y aprender a elegir de manera consciente.</p>
+<div class="pillars">OBSERVAR · AUTOLIBERAR · REORIENTAR · ACCIONAR · NORMALIZAR</div>
+<div class="quote">Autoliberate. Reoriéntate. Manifestá conscientemente.</div>
+</div>
+</section>
+
+<section id="productos" class="navy" style="border-top:1px solid rgba(201,165,55,.3)">
+<div class="wrap">
+<div class="shop">
+<div class="shop-copy">
+<div class="kicker">Productos digitales</div>
+<h2>31 Píldoras de Autoliberación Consciente</h2>
+<p class="sub">Afirmaciones conscientes para tus manifestaciones</p>
+<div class="rule"><i></i></div>
+<p class="t">Una baraja para recordar quién sos, volver a tu centro y reorientar tu atención hacia la vida que elegís manifestar.</p>
+<p class="t incl">31 mensajes y ejercicios breves para observar, autoliberar y reorientar tu atención.</p>
+<div class="pricebox">US$33</div>
+<p class="pricenote">Producto digital</p>
+<a class="btn" href="__WA_PILD__" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.500-1.100L21 7H6"/></svg>Comprar ahora</a>
+</div>
+<div class="deck">
+<div class="pcard entry" id="pcard" aria-live="polite">
+<img class="logo" src="__LOGOCARD__" alt="S.A.R.A. Autoliberación">
+<h3>Recuerda quién eres</h3>
+<p>Respira.<br>Vuelve a tu centro.</p>
+<p>Este es tu juego y es tu elección,<br>y tu elección lo cambia todo.</p>
+<p>Elegí una pildorita al azar. Leela. Sentila.<br>Reorientá tu atención. Accioná.</p>
+</div>
+<div class="pickbox">
+<h4>Tu pildorita de hoy</h4>
+<p>Elegí una afirmación al azar y conectá con tu poder manifestador.</p>
+<button class="pickbtn" id="pick" type="button"><img src="__BOAT__" alt="" id="boatimg"><span id="picklabel">Elegir mi pildorita</span></button>
+</div>
+<p class="sample">Esta es una muestra de la baraja. Con tu compra recibís las 31 píldoras completas.</p>
+</div>
+</div>
+
+<div class="mgrid" id="manual" style="margin-top:84px">
+<div class="mcover"><img src="__COVER__" alt="Portada del Manual de Bolsillo S.A.R.A."></div>
+<div class="mcopy">
+<div class="kicker">Manual de bolsillo</div>
+<h2>Mi guía de autoliberación y manifestación consciente</h2>
+<p class="lede" style="color:var(--gold2)">Guía práctica del sistema, con sus herramientas, incluida NORMALIZAR.</p>
+<p class="lead">Esta es tu guía de bolsillo para volver a S.A.R.A.® en tu vida diaria. Está pensada para acompañarte a observar tu interior, reconocer dónde está tu atención, recordar quién elegís ser y actuar con mayor conciencia.</p>
+<ul style="color:#E6E2D4">
+<li style="border-color:rgba(201,165,55,.3)">Bienvenida y cómo utilizar la guía</li>
+<li style="border-color:rgba(201,165,55,.3)">Qué es S.A.R.A.® y las cinco fases del método</li>
+<li style="border-color:rgba(201,165,55,.3)">Una página por fase (Observar, Autoliberar, Reorientar la atención y Accionar) con preguntas y espacio para escribir tus respuestas</li>
+<li style="border-color:rgba(201,165,55,.3)">Normalizar: cómo sostener tu elección cuando aparecen invitaciones o experiencias nuevas</li>
+<li style="border-color:rgba(201,165,55,.3)">Mi botiquín de emergencia: cinco pasos para volver a elegir</li>
+<li style="border-color:rgba(201,165,55,.3)">Mi práctica de continuidad y tu recordatorio diario</li>
+</ul>
+<div class="mprice"><span class="price" style="font-size:1.7rem;padding:2px 22px">US$16.16</span><a class="btn" href="__WA_MANUAL__" target="_blank" rel="noopener">Comprar ahora <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+<p class="note">Esta guía es un recurso de autoconocimiento y práctica personal. No sustituye atención profesional cuando una situación requiere apoyo médico, psicológico, legal o de otra especialidad.</p>
+</div>
+</div>
+<div class="peek center">
+<div class="kicker">Un vistazo por dentro</div>
+<div class="peek-row"><img src="__PEEK1__" alt="Página Las cinco fases de S.A.R.A. del manual de bolsillo"><img src="__PEEK2__" alt="Página Mi botiquín de emergencia del manual de bolsillo"></div>
+</div>
+
+<div class="audio">
+<svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
+<div><div class="kicker" style="margin-bottom:4px">Audios</div><h3>7 Días de Afirmaciones para Manifestar Conscientemente</h3><p><em>Una semana para reconectar con vos, transformar tu autoconcepto y elegir conscientemente desde dónde querés vivir.</em></p><p style="margin-top:10px">No se trata solamente de repetir afirmaciones. Se trata de comenzar a observar tu diálogo interno, reconocer las historias que has asumido como propias y elegir una nueva manera de percibirte y relacionarte con tu realidad.</p><p style="margin-top:10px">Durante siete días vas a recibir un audio diario con afirmaciones, visualización guiada y un ejercicio práctico para acompañarte en este proceso.</p>
+<ul class="alist"><li>7 audios guiados</li><li>Afirmaciones diarias</li><li>Visualización y ejercicio práctico</li><li>Un recorrido de siete días de reconexión y elección consciente</li></ul></div>
+<div class="abuy"><span class="price" style="font-size:1.9rem;padding:2px 22px">US$11.11</span><a class="btn" href="__WA_AUDIO__" target="_blank" rel="noopener">Comprar ahora <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+</div>
+</div>
+</section>
+
+<section id="online" class="ivory">
+<div class="wrap">
+<div class="kicker">Servicios online</div>
+<h2>Acompañamiento y entrenamiento personalizado, desde donde estés</h2>
+<div class="svc">
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.6-4 3.800-6 7.500-6s6.900 2 7.500 6"/></svg></div><h3>Sesión S.A.R.A.® 1:1</h3><p>Entrenamiento individual online para aplicar el sistema a tu realidad actual, con enfoque práctico y personalizado.</p><span class="price bigprice">US$160</span><br><a class="btn" href="__WA_SESION__" target="_blank" rel="noopener">Reservá tu sesión <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 4h12l4 6-10 11L2 10l4-6z"/><path d="M2 10h20M9 4l3 6 3-6M12 21l-3-11M12 21l3-11"/></svg></div><h3>Acompañamiento Premium S.A.R.A.®</h3><p>Proceso 1:1, personalizado de 5 semanas, con evaluación individual y selección de herramientas S.A.R.A.® según tus objetivos.</p><span class="price bigprice">US$1,222</span><br><a class="btn" href="__WA_PREMIUM__" target="_blank" rel="noopener">Quiero mi acompañamiento <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+</div>
+<p class="note">S.A.R.A.® es un entrenamiento de conciencia; no es terapia ni psicoterapia, y no sustituye la atención médica o psicológica. No se garantizan resultados específicos.</p>
+</div>
+</section>
+
+<section id="presencial" class="navy">
+<div class="wrap">
+<div class="kicker">Managua, Nicaragua</div>
+<h2>Sesiones Presenciales</h2>
+<p class="lead">Atención presencial en Managua. Consultá disponibilidad y precios directamente con Ana.</p>
+<div class="plist">
+<div class="pitem"><svg viewBox="0 0 24 24"><path d="M12 20c-4 0-7-2-8-6 3 0 5 1 8 4 3-3 5-4 8-4-1 4-4 6-8 6z"/><path d="M12 18c-2.500-2-3-5-1-9 1-1.800 1-3 1-4 0 1 0 2.200 1 4 2 4 1.500 7-1 9z"/></svg><span>S.A.R.A.® 1:1<small>Sesión presencial</small></span></div>
+<div class="pitem"><svg viewBox="0 0 24 24"><path d="M12 12c-2-3-3.500-4.500-6-4.500a4.500 4.500 0 0 0 0 9c2.500 0 4-1.500 6-4.500zm0 0c2 3 3.500 4.500 6 4.500a4.500 4.500 0 0 0 0-9c-2.500 0-4 1.500-6 4.500z"/></svg><span>Barras de Access®</span></div>
+<div class="pitem"><svg viewBox="0 0 24 24"><path d="M8 20v-3c-2-1-3-3-3-6a7 7 0 0 1 14 0c0 1.500-.5 2.500-1.500 3.500L16 14v3a3 3 0 0 1-3 3H8z"/></svg><span>Facelift de Access®</span></div>
+<div class="pitem"><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.500 2 6 6 6.500-4 .5-5.400 2-6 6.500-.6-4.500-2-6-6-6.500 4-.5 5.400-2 6-6.500z"/><path d="M19 15c.3 2 1 2.700 3 3-2 .3-2.700 1-3 3-.3-2-1-2.700-3-3 2-.3 2.700-1 3-3z"/></svg><span>Limpieza Energética de Entidades</span></div>
+</div>
+<p style="margin-top:34px"><a class="btn" href="__WA_PRES__" target="_blank" rel="noopener">Consultá disponibilidad y precios por WhatsApp <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+</div>
+</section>
+
+<section id="ana" class="ivory">
+<div class="wrap">
+<div class="ana-grid">
+<div class="car" id="car" role="region" aria-roledescription="carrusel" aria-label="Fotos de Ana"><div class="track">__CAROUSEL__</div><button class="cn prev" type="button" aria-label="Foto anterior">&#8249;</button><button class="cn next" type="button" aria-label="Foto siguiente">&#8250;</button><div class="dots"></div></div>
+<div class="ana-copy">
+<div class="kicker">Sobre Ana</div>
+<h2><span>Sobre</span> Ana Cáceres</h2>
+<p class="sub">Creadora de S.A.R.A.®</p>
+<p>Soy Ana Rebeca Cáceres, facilitadora de autoliberación y manifestación consciente, mentora y speaker en formación.</p>
+<p>Mi camino no ha sido lineal ni perfecto. He vivido escasez, retos profundos, pérdidas, maternidad en solitario, desafíos de salud y momentos en los que todo pareció colapsar. Y fue precisamente en medio del dolor, en 2018, que inició mi despertar espiritual.</p>
+<p>Desde entonces he integrado mis experiencias, aprendizajes y herramientas en un sistema práctico, simple y transformador: S.A.R.A.®, del cual soy su creadora y autora intelectual.</p>
+<div class="sarabox"><img src="__LOGOFULL__" alt="S.A.R.A. Autoliberación"><p>Un sistema que nace de la experiencia real, para ayudarte a volver a vos, soltar lo que ya no sos y elegir la vida que querés crear.</p></div>
+</div>
+</div>
+<div class="center" style="margin-top:64px">
+<h2 style="font-style:italic">Mis pilares</h2>
+<div class="rule"><i></i></div>
+<div class="pillar4">
+<div><svg viewBox="0 0 24 24"><path d="M12 20c-4 0-7-2-8-6 3 0 5 1 8 4 3-3 5-4 8-4-1 4-4 6-8 6z"/><path d="M12 18c-2.500-2-3-5-1-9 1-1.800 1-3 1-4 0 1 0 2.200 1 4 2 4 1.500 7-1 9z"/></svg>Autoliberación consciente</div>
+<div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5 5-2z"/></svg>Reorientación de la atención</div>
+<div><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg>Identidad y autoconcepto</div>
+<div><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.500 2 6 6 6.500-4 .5-5.400 2-6 6.500-.6-4.500-2-6-6-6.500 4-.5 5.400-2 6-6.500z"/><path d="M19 15c.3 2 1 2.700 3 3-2 .3-2.700 1-3 3-.3-2-1-2.700-3-3 2-.3 2.700-1 3-3z"/></svg>Manifestación desde el Ser</div>
+</div>
+</div>
+<div class="purpose"><h3>Mi propósito</h3><p>Acompañarte a descubrir tu propio poder, a construir una identidad más consciente y a manifestar una vida en equilibrio, coherencia y expansión.</p></div>
+<div class="quote" style="color:var(--navy);margin-top:44px;font-size:clamp(1.4rem,2.6vw,1.9rem)">“No hay nada más espiritual que ser una humana consciente de su divinidad interior.”</div>
+</div>
+</section>
+
+<section id="contacto" class="black">
+<div class="wrap center" style="max-width:680px">
+<div class="kicker">Contacto</div>
+<h2>Escribime y empezamos</h2>
+<p class="lead">Consultá disponibilidad de sesiones, pedí tus productos digitales o resolvé tus dudas directamente con Ana.</p>
+<a class="btn" href="https://wa.me/50587241679" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.300l-4.500 1.200z"/><path d="M9 8.500c.3 2.500 2.500 5.200 6 6.500l1.400-1.400-2-1-1 .8c-.8-.4-1.700-1.300-2.100-2.100l.8-1-1-2L9 8.500z"/></svg>Escribir por WhatsApp</a>
+__SOCIAL__
+<p class="note">WhatsApp: +505 8724-1679<br>Correo: <a href="mailto:anasaraautoliberacion369@gmail.com" style="color:var(--gold2)">anasaraautoliberacion369@gmail.com</a></p>
+</div>
+</section>
+
+<footer>
+<img src="__LOGOFULL__" alt="S.A.R.A. Autoliberación">
+<div>© 2026 S.A.R.A.® · Marca registrada de Ana Rebeca Cáceres Manzanarez · Sistema de Autoliberación y Reorientación de la Atención</div>
+</footer>
+
+<script>
+(function(){var b=document.getElementById("burger"),l=document.getElementById("links");
+b.addEventListener("click",function(){var o=l.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú")});
+[].forEach.call(l.querySelectorAll("a"),function(a){a.addEventListener("click",function(){l.classList.remove("open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Abrir menú")})});
+var ids=[].map.call(l.querySelectorAll("a"),function(a){return a.getAttribute("href").slice(1)});
+function spy(){var y=window.scrollY+120,cur=ids[0];ids.forEach(function(id){var e=document.getElementById(id);if(e&&e.offsetTop<=y)cur=id});
+if(cur==="productos"||cur==="manual")cur="productos";
+[].forEach.call(l.querySelectorAll("a"),function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+cur)})}
+window.addEventListener("scroll",spy,{passive:true});spy()})();
+</script>
+<script>
+(function(){var c=document.getElementById("car");if(!c)return;var t=c.querySelector(".track"),n=t.children.length,d=c.querySelector(".dots"),i=0,tm=null,x0=null;
+for(var k=0;k<n;k++){(function(k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Ir a la foto "+(k+1));b.onclick=function(){go(k)};d.appendChild(b)})(k)}
+function go(j){i=(j+n)%n;t.style.transform="translateX(-"+(i*100)+"%)";[].forEach.call(d.children,function(b,q){b.className=q===i?"on":""})}
+function play(){stop();if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;tm=setInterval(function(){go(i+1)},5000)}
+function stop(){if(tm){clearInterval(tm);tm=null}}
+c.querySelector(".prev").onclick=function(){go(i-1)};c.querySelector(".next").onclick=function(){go(i+1)};
+c.addEventListener("mouseenter",stop);c.addEventListener("mouseleave",play);
+c.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;stop()},{passive:true});
+c.addEventListener("touchend",function(e){if(x0!==null){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x0=null}play()});
+go(0);play()})();
+</script>
+<script>
+(function(){
+var D=[
+["01","OPULENCIA","Yo soy opulente, soy la fuente que genera dinero más allá de la necesidad. Lo hago porque yo soy poder y puedo."],
+["08","ELECCIÓN","Este es mi juego y la experiencia de cómo vivirlo es mi elección."],
+["10","IDENTIDAD","Lo externo no me define, yo lo defino adentro y por eso lo veo afuera."],
+["12","POSIBILIDADES","En mí habitan las infinitas posibilidades."],
+["13","ATENCIÓN CONSCIENTE","Mi atención selecciona las experiencias que desea vivir mi ser."],
+["23","ATENCIÓN VALIOSA","Mi atención es valiosa, solo la pongo en lo que me expande."],
+["26","FELICIDAD","La felicidad es un estado natural de mi ser y es mi elección experimentarla."]];
+var card=document.getElementById("pcard"),btn=document.getElementById("pick"),lab=document.getElementById("picklabel"),boat=document.getElementById("boatimg");
+if(!card||!btn)return;
+var last=-1,busy=false,reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function show(i){
+card.className="pcard front";card.textContent="";
+card.appendChild(el("div","tag",D[i][0]+" · "+D[i][1]));
+var r=el("div","rule2");r.appendChild(document.createElement("i"));card.appendChild(r);
+card.appendChild(el("p","ctext",D[i][2]));
+var s=document.createElement("img");s.className="seal";s.src=boat.src;s.alt="";card.appendChild(s);
+lab.textContent="Elegir otra pildorita";
+}
+btn.addEventListener("click",function(){
+if(busy)return;
+var i;do{i=Math.floor(Math.random()*D.length)}while(i===last&&D.length>1);last=i;
+if(reduce){show(i);return}
+busy=true;card.classList.add("swap");
+setTimeout(function(){show(i);card.classList.add("swap");void card.offsetWidth;card.classList.remove("swap");busy=false},230);
+});
+})();
+</script>
+</body>
+</html>
