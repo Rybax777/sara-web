@@ -138,6 +138,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,20,48,.96);backdrop-filte
 .pickbox h4{margin:0 0 4px;font:600 .8rem/1.3 Montserrat,Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .pickbox p{margin:0 0 14px;font-size:.86rem;line-height:1.5;color:#3b3a33}
 .pickbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#0B1426;color:var(--gold);border:1px solid var(--gold);padding:13px 16px;border-radius:30px;font:600 .78rem/1.2 Montserrat,Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.lockbox svg{width:34px;height:34px;stroke:#7D6420;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 8px;display:block}
 .pickbtn:hover{background:var(--gold);color:#0B1426}
 .pickbtn img{width:24px;height:auto}
 .deck .sample{font-size:.78rem;color:#A9B0C0;text-align:center;max-width:300px;margin:0}
@@ -337,12 +338,12 @@ footer img{height:64px;width:auto;margin-bottom:12px}
 <p>Este es tu juego y es tu elección,<br>y tu elección lo cambia todo.</p>
 <p>Elegí una pildorita al azar. Leela. Sentila.<br>Reorientá tu atención. Accioná.</p>
 </div>
-<div class="pickbox">
-<h4>Tu pildorita de hoy</h4>
-<p>Elegí una afirmación al azar y conectá con tu poder manifestador.</p>
-<button class="pickbtn" id="pick" type="button"><img src="__BOAT__" alt="" id="boatimg"><span id="picklabel">Elegir mi pildorita</span></button>
+<div class="pickbox lockbox">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+<h4>Las 31 píldoras se desbloquean con tu compra</h4>
+<p>Después de tu pago recibís tu acceso a la baraja completa.</p>
+<a class="pickbtn" href="__WA_PILD__" target="_blank" rel="noopener" style="text-decoration:none">Comprar ahora · US$33</a>
 </div>
-<p class="sample">Esta es una muestra de la baraja. Con tu compra recibís las 31 píldoras completas.</p>
 </div>
 </div>
 
@@ -472,37 +473,6 @@ c.addEventListener("mouseenter",stop);c.addEventListener("mouseleave",play);
 c.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;stop()},{passive:true});
 c.addEventListener("touchend",function(e){if(x0!==null){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x0=null}play()});
 go(0);play()})();
-</script>
-<script>
-(function(){
-var D=[
-["01","OPULENCIA","Yo soy opulente, soy la fuente que genera dinero más allá de la necesidad. Lo hago porque yo soy poder y puedo."],
-["08","ELECCIÓN","Este es mi juego y la experiencia de cómo vivirlo es mi elección."],
-["10","IDENTIDAD","Lo externo no me define, yo lo defino adentro y por eso lo veo afuera."],
-["12","POSIBILIDADES","En mí habitan las infinitas posibilidades."],
-["13","ATENCIÓN CONSCIENTE","Mi atención selecciona las experiencias que desea vivir mi ser."],
-["23","ATENCIÓN VALIOSA","Mi atención es valiosa, solo la pongo en lo que me expande."],
-["26","FELICIDAD","La felicidad es un estado natural de mi ser y es mi elección experimentarla."]];
-var card=document.getElementById("pcard"),btn=document.getElementById("pick"),lab=document.getElementById("picklabel"),boat=document.getElementById("boatimg");
-if(!card||!btn)return;
-var last=-1,busy=false,reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
-function show(i){
-card.className="pcard front";card.textContent="";
-card.appendChild(el("div","tag",D[i][0]+" · "+D[i][1]));
-var r=el("div","rule2");r.appendChild(document.createElement("i"));card.appendChild(r);
-card.appendChild(el("p","ctext",D[i][2]));
-var s=document.createElement("img");s.className="seal";s.src=boat.src;s.alt="";card.appendChild(s);
-lab.textContent="Elegir otra pildorita";
-}
-btn.addEventListener("click",function(){
-if(busy)return;
-var i;do{i=Math.floor(Math.random()*D.length)}while(i===last&&D.length>1);last=i;
-if(reduce){show(i);return}
-busy=true;card.classList.add("swap");
-setTimeout(function(){show(i);card.classList.add("swap");void card.offsetWidth;card.classList.remove("swap");busy=false},230);
-});
-})();
 </script>
 </body>
 </html>
